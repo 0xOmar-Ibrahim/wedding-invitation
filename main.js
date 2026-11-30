@@ -6,15 +6,19 @@
 const EVENTS = {
   henna: {
     title: "ليلة حنة عبدالرحمن وشهد",
-    date: new Date(2027, 0, 6, 20, 0, 0), // الأربعاء 6 يناير 2027 — 8 مساءً (للعداد فقط)
+    date: new Date(2027, 0, 6, 18, 0, 0), // الأربعاء 6 يناير 2027 — من 6 إلى 10 مساءً
     ymd: "20270106",
-    location: "",
+    from: "180000",
+    to: "220000",
+    location: "قاعة أفراح لمار (بجانب قسم شرطة الجيزة) - https://maps.app.goo.gl/X29Mmg6xoLqBL9TVA",
   },
   wedding: {
     title: "فرح عبدالرحمن وشهد 💍",
-    date: new Date(2027, 0, 8, 20, 0, 0), // الجمعة 8 يناير 2027 — 8 مساءً (للعداد فقط)
+    date: new Date(2027, 0, 8, 19, 0, 0), // الجمعة 8 يناير 2027 — من 7 إلى 11 مساءً
     ymd: "20270108",
-    location: "قاعة أفراح لمار - https://maps.app.goo.gl/X29Mmg6xoLqBL9TVA",
+    from: "190000",
+    to: "230000",
+    location: "قاعة أفراح لمار (بجانب قسم شرطة الجيزة) - https://maps.app.goo.gl/X29Mmg6xoLqBL9TVA",
   },
 };
 const VENUE_LINK = "https://maps.app.goo.gl/X29Mmg6xoLqBL9TVA";
@@ -275,16 +279,12 @@ window.addEventListener(
 );
 
 /* ═══════════ CALENDAR LINKS ═══════════ */
-function nextDay(ymd) {
-  const d = new Date(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6, 8) + 1);
-  return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
-}
-
 function calLink(ev) {
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: ev.title,
-    dates: `${ev.ymd}/${nextDay(ev.ymd)}`,
+    dates: `${ev.ymd}T${ev.from}/${ev.ymd}T${ev.to}`,
+    ctz: "Africa/Cairo",
     details: "مستنيينكم تنوّرونا 🤍",
   });
   if (ev.location) params.set("location", ev.location);
@@ -366,9 +366,9 @@ setInterval(updateCountdown, 1000);
   const text = [
     "💍 عبدالرحمن & شهد",
     "يشرفنا دعوتكم لمشاركتنا فرحتنا",
-    "🌿 الحنة: الأربعاء ٦ يناير ٢٠٢٧",
-    "💒 الفرح: الجمعة ٨ يناير ٢٠٢٧",
-    `📍 قاعة أفراح لمار: ${VENUE_LINK}`,
+    "🌿 الحنة: الأربعاء ٦ يناير ٢٠٢٧ — من ٦ إلى ١٠ مساءً",
+    "💒 الفرح: الجمعة ٨ يناير ٢٠٢٧ — من ٧ إلى ١١ مساءً",
+    `📍 الحنة والفرح في قاعة أفراح لمار (بجانب قسم شرطة الجيزة): ${VENUE_LINK}`,
   ].join("\n");
 
   let timer;

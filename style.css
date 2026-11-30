@@ -837,7 +837,20 @@ button {
 
 .ticket--wedding .day-meta b { color: var(--night); }
 
+.ticket-time {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 6px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.ticket--henna .ticket-time { color: #fff1d6; background: rgba(255, 255, 255, 0.08); }
+.ticket--wedding .ticket-time { color: var(--night-2); background: rgba(217, 180, 90, 0.15); border-color: rgba(168, 130, 47, 0.5); }
+
 .ticket-venue {
+  margin-top: 10px;
   font-size: 17px;
   margin-top: 4px;
   color: var(--night-2);
@@ -1240,4 +1253,10 @@ button {
     transition-duration: 0.3s !important;
   }
   .arch { opacity: 1; transform: none; }
+}
+
+.venue-near {
+  font-size: clamp(16px, 4vw, 19px);
+  color: var(--gold-light);
+  margin-top: 4px;
 }
