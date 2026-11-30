@@ -588,29 +588,6 @@ button {
   color: var(--text-dim);
 }
 
-.scroll-cue {
-  position: absolute;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 24px;
-  height: 38px;
-  border: 1.5px solid rgba(217, 180, 90, 0.7);
-  border-radius: 14px;
-}
-
-.scroll-cue span {
-  position: absolute;
-  top: 7px;
-  left: 50%;
-  width: 4px;
-  height: 8px;
-  margin-left: -2px;
-  border-radius: 2px;
-  background: var(--gold);
-  animation: scrollCue 1.8s ease-in-out infinite;
-}
-
 /* ── GENERIC BLOCK ── */
 .block {
   position: relative;
@@ -1213,12 +1190,6 @@ button {
 @keyframes shimmer {
   0% { background-position: 150% 0; }
   100% { background-position: -100% 0; }
-}
-
-@keyframes scrollCue {
-  0% { opacity: 0; transform: translateY(0); }
-  30% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(14px); }
 }
 
 @keyframes tick {
