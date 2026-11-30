@@ -716,6 +716,18 @@ button {
   overflow: hidden;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
   transition: transform 0.4s var(--ease-out);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* pushes the tear line + button to the bottom so both cards line up */
+.ticket-spacer {
+  flex: 1;
+}
+
+.ticket-tear {
+  align-self: stretch;
 }
 
 .ticket:hover {
@@ -875,7 +887,8 @@ button {
 
 .btn--gold {
   color: #2b1d05;
-  background: linear-gradient(135deg, #f8e6a8 0%, var(--gold) 50%, var(--gold-deep) 100%);
+  border: 1.5px solid transparent;
+  background: linear-gradient(135deg, #f8e6a8 0%, var(--gold) 50%, var(--gold-deep) 100%) border-box;
   box-shadow: 0 8px 24px rgba(217, 180, 90, 0.35);
 }
 
