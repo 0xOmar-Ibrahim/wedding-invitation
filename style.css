@@ -393,7 +393,7 @@ button {
 /* ── HERO ── */
 .hero {
   position: relative;
-  min-height: 100svh;
+  min-height: 90svh; /* lets the next card peek in, so people see there is more */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1259,4 +1259,69 @@ button {
   font-size: clamp(16px, 4vw, 19px);
   color: var(--gold-light);
   margin-top: 4px;
+}
+
+/* ═══════════ "SEE DETAILS" HINT ═══════════ */
+#details-hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(22px, calc(env(safe-area-inset-bottom) + 10px));
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 22px 6px;
+  border-radius: 999px;
+  font-family: "El Messiri", serif;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #2b1d05;
+  background: linear-gradient(135deg, #f8e6a8 0%, var(--gold) 55%, var(--gold-deep) 100%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(246, 227, 166, 0.6);
+  opacity: 0;
+  transform: translate(-50%, 30px);
+  pointer-events: none;
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s var(--ease-out);
+}
+
+#details-hint.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+  animation: hintGlow 2.2s ease-out 0.6s infinite;
+}
+
+.dh-arrows {
+  position: relative;
+  width: 18px;
+  height: 16px;
+  animation: hintBounce 1.4s ease-in-out infinite;
+}
+
+.dh-arrows i {
+  position: absolute;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-right: 2.5px solid currentColor;
+  border-bottom: 2.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.dh-arrows i:first-child { top: -3px; opacity: 0.45; }
+.dh-arrows i:last-child { top: 3px; }
+
+@keyframes hintBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+@keyframes hintGlow {
+  0% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(246, 227, 166, 0.55); }
+  100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 16px rgba(246, 227, 166, 0); }
 }

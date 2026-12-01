@@ -233,6 +233,7 @@ function openGate() {
     initReveal();
   }, 1100);
 
+  setTimeout(showDetailsHint, 2600);
   setTimeout(() => gate.classList.add("fade"), 1700);
   setTimeout(() => gate.classList.add("gone"), 2700);
 }
@@ -422,3 +423,33 @@ setInterval(updateCountdown, 1000);
     say(ok ? "✅ تم نسخ الدعوة — ابعتها لحبايبك" : "⚠️ تعذّر النسخ، انسخ الرابط ده:", ok ? null : pageUrl);
   });
 })();
+
+/* ═══════════ "SEE DETAILS" HINT ═══════════ */
+/* Many guests never scroll past the names, so a clear button invites them
+   down to the dates & venue, and goes away as soon as they start scrolling. */
+const detailsHint = document.getElementById("details-hint");
+let hintDone = false;
+
+function hideDetailsHint() {
+  if (hintDone) return;
+  hintDone = true;
+  detailsHint.classList.remove("show");
+  window.removeEventListener("scroll", onHintScroll);
+}
+
+function onHintScroll() {
+  if (window.scrollY > 140) hideDetailsHint();
+}
+
+function showDetailsHint() {
+  if (hintDone || window.scrollY > 140) return;
+  detailsHint.classList.add("show");
+  window.addEventListener("scroll", onHintScroll, { passive: true });
+}
+
+detailsHint.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const target = document.getElementById("events");
+  if (target) target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  hideDetailsHint();
+});
